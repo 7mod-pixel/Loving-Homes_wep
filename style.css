@@ -1,0 +1,218 @@
+/* كود تنسيق مشروع لوفينغ هومز النهائي - المطور: [اسمك] */
+/* متوافق مع معايير BTEC Unit 6 - التوافق، تيسير الوصول، والاحترافية */
+
+:root {
+    --sidebar-bg: #1a1a2e;    
+    --accent-color: #f39c12;  
+    --text-color: #2c3e50;
+    --light-bg: #f8f9fa;
+    --white: #ffffff;
+    --input-border: #dcdde1;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    direction: rtl; 
+    background-color: var(--light-bg);
+    color: var(--text-color);
+}
+
+/* --- القائمة الجانبية (Sidebar) --- */
+.sidebar {
+    width: 260px;
+    height: 100vh;
+    background: var(--sidebar-bg);
+    color: var(--white);
+    position: fixed;
+    left: 0; 
+    top: 0;
+    padding: 15px 10px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 4px 0 15px rgba(0,0,0,0.3);
+    z-index: 1000;
+    overflow-y: auto; 
+}
+
+.sidebar::-webkit-scrollbar { width: 4px; }
+.sidebar::-webkit-scrollbar-thumb { background: var(--accent-color); border-radius: 10px; }
+
+.logo-section {
+    text-align: center;
+    margin-bottom: 10px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.logo-section img {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    border: 2px solid var(--accent-color);
+    margin-bottom: 5px;
+}
+
+.logo-section h3 { font-size: 1rem; color: var(--white); }
+
+/* --- تنسيق الأزرار في القائمة --- */
+.nav-links { list-style: none; padding: 0; }
+.nav-links li { margin-bottom: 4px; }
+
+.nav-links a {
+    color: #cbd5e0;
+    text-decoration: none;
+    padding: 10px 15px;
+    display: block;
+    border-radius: 8px;
+    font-weight: 500;
+    font-size: 0.85rem;
+    transition: 0.3s;
+    background: rgba(255,255,255,0.02);
+}
+
+.nav-links a:hover, .nav-links a.active {
+    background: var(--accent-color);
+    color: var(--white);
+    transform: translateX(5px);
+}
+
+/* --- منطقة المحتوى الرئيسي --- */
+.main-content {
+    margin-left: 260px; 
+    width: calc(100% - 260px);
+    padding: 30px;
+    min-height: 100vh;
+}
+
+.content-card {
+    background: var(--white);
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+    margin-bottom: 20px;
+    border-top: 5px solid var(--accent-color);
+}
+
+/* --- صفحة معرض الصور (Grid) --- */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.gallery-item {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    transition: 0.3s;
+}
+.gallery-item:hover { transform: scale(1.05); }
+
+/* --- صفحة الحجز (النموذج المطور) --- */
+#contactForm {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    font-weight: bold;
+    color: var(--sidebar-bg);
+    font-size: 1.05rem;
+}
+
+.form-group input, .form-group select, .form-group textarea {
+    padding: 12px 15px;
+    border: 2px solid var(--input-border);
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: 0.3s;
+    width: 100%;
+}
+
+.form-group input:focus, .form-group select:focus {
+    border-color: var(--accent-color);
+    outline: none;
+    box-shadow: 0 0 5px rgba(243, 156, 18, 0.2);
+}
+
+/* زر الإرسال */
+.btn-main {
+    background: var(--accent-color);
+    color: white;
+    padding: 15px;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: 0.3s;
+    margin-top: 10px;
+}
+
+.btn-main:hover {
+    background: #d68910;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+/* --- تنسيقات إضافية (الجداول والصور) --- */
+.feature-img {
+    width: 100%;
+    max-width: 380px;
+    height: auto;
+    display: block;
+    margin: 20px auto;
+    border-radius: 12px;
+    border: 3px solid #eee;
+}
+
+.custom-table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+.custom-table th, .custom-table td { padding: 12px; border: 1px solid #edf2f7; text-align: center; }
+.custom-table th { background: var(--sidebar-bg); color: var(--white); }
+/* تنسيق الأسئلة الشائعة */
+.faq-item {
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid #edf2f7;
+    margin-bottom: 15px;
+    cursor: pointer;
+    background: #fcfcfc;
+    transition: 0.3s;
+}
+
+.faq-item:hover {
+    background: #fff;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    border-right: 5px solid var(--accent-color);
+}
+
+.faq-item summary {
+    font-weight: bold;
+    font-size: 1.1rem;
+    color: var(--sidebar-bg);
+    outline: none;
+}
+
+.faq-item p {
+    padding-top: 15px;
+    color: #555;
+    line-height: 1.7;
+}
